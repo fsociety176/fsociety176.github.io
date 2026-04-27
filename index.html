@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>F society</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: white;
+    background: black;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.card {
+    display: flex;
+    gap: 30px;
+    background: rgba(0,0,0,0.65);
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 40px rgba(255,255,255,0.15);
+}
+
+.avatar {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 20px white;
+}
+
+.info {
+    max-width: 520px;
+}
+
+h1 {
+    margin: 0;
+    letter-spacing: 3px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.6);
+}
+
+h2 {
+    margin: 5px 0 15px;
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+.subtitle {
+    opacity: 0.7;
+    margin-bottom: 15px;
+}
+
+.link {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: 1px solid white;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: 0.3s;
+    box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    text-align: center;
+}
+
+.link:hover {
+    background: white;
+    color: black;
+    box-shadow: 0 0 25px white;
+}
+
+/* РОВНЫЕ КНОПКИ */
+.buttons {
+    margin-top: 20px;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+.row .link {
+    flex: 1;
+    margin-top: 0;
+}
+
+.full {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    box-sizing: border-box;
+}
+
+#typing {
+    line-height: 1.7;
+    white-space: pre-line;
+    opacity: 0.9;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    background: white;
+    margin-left: 5px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+    <div class="card">
+
+        <img class="avatar" src="avatar.jpg" alt="F society avatar">
+
+        <div class="info">
+            <h1>F society</h1>
+            <h2>Who is F society?</h2>
+
+            <div class="subtitle">
+                Cybersecurity • Ethical Hacking • OPSEC • Digital Privacy
+            </div>
+
+            <div id="typing"></div><span class="cursor"></span>
+
+            <!-- КНОПКИ -->
+            <div class="buttons">
+                <div class="row">
+                    <a class="link" href="https://t.me/fsocccietyX" target="_blank">
+                        Telegram Channel
+                    </a>
+
+                    <a class="link" href="https://t.me/fsoccciety" target="_blank">
+                        Send Message
+                    </a>
+                </div>
+
+                <a class="link full" href="https://www.youtube.com/channel/UCzajHV0jE8Z4WqGpd5yJ30w" target="_blank">
+                    YouTube Channel
+                </a>
+            </div>
+
+            <p style="opacity:0.25; font-size:12px; margin-top:15px;">
+                F society is a cybersecurity specialist and ethical hacker focused on digital security and privacy.
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let stars = [];
+
+for (let i = 0; i < 160; i++) {
+    stars.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 2,
+        speed: Math.random() * 0.5
+    });
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "white";
+    stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fill();
+        star.y += star.speed;
+        if (star.y > canvas.height) {
+            star.y = 0;
+            star.x = Math.random() * canvas.width;
+        }
+    });
+    requestAnimationFrame(drawStars);
+}
+
+drawStars();
+
+const text = `F society is a cybersecurity specialist and ethical hacker focused on operational security (OPSEC), data protection and digital privacy. F society combines technical knowledge with practical insights, making cybersecurity more accessible and understandable. He is particularly interested in anonymity, digital footprint analysis and modern cyber threats. Inspired by privacy, independence and system awareness, F society is associated with the fsociety concept and ideas similar to Mr. Robot.`;
+
+let i = 0;
+const speed = 18;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, speed);
+    }
+}
+
+typeWriter();
+</script>
+
+</body>
+</html>
